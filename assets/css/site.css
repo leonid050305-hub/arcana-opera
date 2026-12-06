@@ -1,0 +1,102 @@
+/* Аркана Опера — общие стили для интерактивных состояний.
+   Основная вёрстка страниц описана прямо в разметке, здесь — только то,
+   что меняется скриптом (assets/js/site.js). */
+
+[hidden] { display: none !important; }
+[id] { scroll-margin-top: 80px; }
+
+/* ---------- Шапка главной: прозрачная поверх фото, тёмная при прокрутке ---------- */
+.hdr-main {
+  background: rgba(22, 19, 28, 0);
+  border-bottom: 1px solid rgba(243, 241, 237, 0.2);
+  transition: background 0.45s ease, border-color 0.45s ease;
+}
+.hdr-main.is-solid,
+.hdr-main.is-menu {
+  background: rgba(22, 19, 28, 0.78);
+  border-bottom-color: rgba(243, 241, 237, 0.12);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+/* ---------- Слайдшоу первого экрана ---------- */
+.hero-slide {
+  opacity: 0;
+  transform: scale(1);
+  transition: opacity 1.8s ease, transform 9s ease-out;
+}
+.hero-slide.is-active { opacity: 1; transform: scale(1.06); }
+
+/* ---------- Карусель с фотографиями храма ---------- */
+.car-slide {
+  opacity: 0;
+  transform: scale(1);
+  transition: opacity 1.4s ease, transform 7s ease-out;
+}
+.car-slide.is-active { opacity: 1; transform: scale(1.05); }
+.car-dot span { background: rgba(236, 235, 231, 0.35); transition: background 0.6s ease; }
+.car-dot.is-active span { background: #ECEBE7; }
+
+/* ---------- Вопросы и ответы ---------- */
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition: grid-template-rows 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, visibility 0.55s;
+}
+.faq-panel > div { overflow: hidden; min-height: 0; }
+.faq-a { transform: translateY(-8px); transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+.faq-icon { transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+.faq-bar { transition: opacity 0.35s ease; }
+.faq-item.is-open .faq-panel { grid-template-rows: 1fr; opacity: 1; visibility: visible; }
+.faq-item.is-open .faq-a { transform: translateY(0); }
+.faq-item.is-open .faq-icon { transform: rotate(180deg); }
+.faq-item.is-open .faq-bar { opacity: 0; }
+
+/* ---------- Сертификат ---------- */
+.opt { background: #E7E7E4; color: #16131C; }
+.opt .opt-sub { color: #4C5157; }
+.opt .opt-box { border: 1px solid #16131C; background: transparent; }
+.opt.is-selected { background: #16131C; color: #F3F1ED; }
+.opt.is-selected .opt-sub { color: #C9CCCD; }
+.opt.is-selected .opt-box { border-color: #F3F1ED; background: #65090E; }
+
+@media (prefers-reduced-motion: reduce) {
+  html, body { scroll-behavior: auto !important; }
+  *, *::before, *::after { transition: none !important; }
+}
+
+/* ---------- Мобильная версия ---------- */
+.hdr .hdr-menu { display: none; }
+.hdr-mnav a { display: block; padding: 14px 0; border-bottom: 1px solid rgba(127, 127, 127, 0.25); text-decoration: none; }
+.hdr-mnav a:last-child { border-bottom: 0; }
+@supports (height: 100svh) { #hero { height: 100svh !important; } }
+@media (max-width: 860px) {
+  .hdr .hdr-nav, .hdr .hdr-phone { display: none !important; }
+  .hdr .hdr-menu { display: inline-flex !important; }
+  .hdr > div:first-child { flex-wrap: nowrap !important; }
+}
+@media (max-width: 640px) {
+  .cover-img { aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 55%; max-width: none !important; height: auto !important; }
+}
+@media (max-width: 480px) {
+  .hdr > div:first-child > a:first-child img { height: 40px !important; }
+  .hdr .btn { padding: 0 16px !important; }
+  .hdr > div:first-child { column-gap: 12px !important; }
+  .hero-eyebrow { font-size: 11px !important; letter-spacing: 0.16em !important; gap: 10px !important; }
+  .hero-eyebrow > span[aria-hidden] { flex: 0 0 24px !important; }
+  .info-row { flex-direction: column; gap: 6px !important; }
+  .info-row > span:first-child { flex: none !important; }
+  .cert-strip { font-size: 12px !important; }
+}
+@media (max-width: 400px) {
+  .hero-title { font-size: 38px !important; }
+  .hdr-main .hdr-logo img, .hdr > div:first-child > a:first-child img { height: 34px !important; }
+  .hdr-main .hdr-buy, .hdr .btn { padding: 0 12px !important; font-size: 14px !important; }
+}
+
+/* Слайд «пианист и певица»: на телефоне отдельная вертикальная картинка, прижата к верху */
+@media (max-width: 700px) {
+  .hero-duo { object-position: 50% 0% !important; transform-origin: 50% 0; }
+}
