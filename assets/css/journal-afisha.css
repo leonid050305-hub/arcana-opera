@@ -1,0 +1,38 @@
+/* Journal concert cards: the same rows as the main afisha. */
+.journal-event-afisha {
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(calc(100vw - 32px), 1344px);
+  max-width: none;
+  box-sizing: border-box;
+  padding: 14px clamp(16px, 3vw, 48px) 12px;
+  background: #1C174A;
+  color: #ECEBE7;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.journal-event-afisha > .row:first-child { border-top: 1px solid rgba(236,235,231,.2); }
+.journal-event-afisha .btn { transition: background .3s ease, border-color .3s ease; }
+.journal-event-afisha .btn:hover { background:#80111A !important; border-color:#80111A !important; }
+.journal-event-afisha .hero-ghost:hover { background:#F3F1ED !important; color:#16131C !important; }
+.journal-event-afisha .row-title { transition: color .3s ease; }
+.journal-event-afisha .row:hover .row-title { color:#47BBE8; }
+.journal-event-afisha .row-arrow { transition: transform .4s cubic-bezier(.22,1,.36,1); }
+.journal-event-afisha .row:hover .row-arrow { transform:translateX(6px); }
+.journal-event-afisha .row img { transition:transform .8s cubic-bezier(.22,1,.36,1); }
+.journal-event-afisha .row:hover img { transform:scale(1.04); }
+.journal-event-afisha .row > a { overflow:hidden; }
+.journal-event-afisha .link-light { color:#ECEBE7; text-decoration:underline; text-underline-offset:6px; text-decoration-color:rgba(236,235,231,.35); transition:text-decoration-color .3s ease; }
+.journal-event-afisha .link-light:hover { color:#ECEBE7 !important; text-decoration-color:#ECEBE7; }
+@media (max-width: 640px) {
+  .journal-event-afisha > .row { gap:16px !important; padding:24px 0 !important; }
+  .journal-event-afisha > .row > time { flex:0 0 88px !important; }
+  .journal-event-afisha > .row > a { flex:1 1 150px !important; max-width:200px; }
+  .journal-event-afisha > .row > div { flex:1 1 100% !important; }
+  .journal-event-afisha .btn, .journal-event-afisha .hero-ghost { text-align:center; padding:0 10px !important; }
+  .journal-event-afisha .row-title { max-width:100%; overflow-wrap:break-word; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .journal-event-afisha * { transition:none !important; }
+}
